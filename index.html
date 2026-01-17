@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生日快乐🎂</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            background: linear-gradient(120deg, #ff9a9e 0%, #fad0c4 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .birthday-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+        .title {
+            font-size: 32px;
+            color: #e63946;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+        .name {
+            font-size: 28px;
+            color: #2d3436;
+            margin: 10px 0;
+        }
+        .message {
+            font-size: 18px;
+            color: #636e72;
+            line-height: 1.8;
+            margin: 20px 0;
+        }
+        .cake {
+            font-size: 60px;
+            margin: 20px 0;
+        }
+        .footer {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #b2bec3;
+        }
+        /* 播放按钮样式 */
+        .play-btn {
+            margin: 15px 0;
+            padding: 10px 25px;
+            background: #e63946;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(230, 57, 70, 0.3);
+        }
+        .play-btn:hover {
+            background: #d62828;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="birthday-card">
+        <div class="title">生日快乐🎊</div>
+        <div class="cake">🎂</div>
+        <div class="name">亲爱的小余</div>
+        <div class="message">
+            愿你岁岁常欢愉，年年皆胜意！<br>
+            新的一岁，平安喜乐，万事顺意～
+        </div>
+        <!-- 播放按钮：解决自动播放限制 -->
+        <button class="play-btn" id="playMusic">点击播放生日歌 🎶</button>
+        <div class="footer">来自鸿的专属祝福</div>
+    </div>
+
+    <!-- 音频标签：隐藏，通过按钮控制播放 -->
+    <audio id="birthdayMusic" loop>
+        <!-- 替换成你自己的MP3直链（结尾必须是.mp3） -->
+        <source src="https://github.com/hong-sigma/music/raw/refs/heads/main/Butterflies%20-%20Nohidea.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // 获取音频和按钮元素
+        const audio = document.getElementById('birthdayMusic');
+        const playBtn = document.getElementById('playMusic');
+
+        // 点击按钮播放/暂停音乐
+        playBtn.addEventListener('click', function() {
+            if (audio.paused) {
+                audio.play();
+                playBtn.textContent = '暂停播放 🎵';
+            } else {
+                audio.pause();
+                playBtn.textContent = '点击播放生日歌 🎶';
+            }
+        });
+
+        // 兼容微信：触摸屏幕也能触发播放（备用）
+        document.addEventListener('touchstart', function() {
+            if (audio.paused) {
+                audio.play().catch(err => {
+                    // 失败则不处理，用户点击按钮即可
+                });
+            }
+        }, { once: true });
+    </script>
+</body>
+</html>
